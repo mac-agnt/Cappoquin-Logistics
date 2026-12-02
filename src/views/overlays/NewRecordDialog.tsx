@@ -180,7 +180,7 @@ export default function NewRecordDialog({ v }: Props) {
             className="rc-input"
             value={n.name ?? ""}
             onChange={n.setName}
-            placeholder="Casey Builders — 2026 framework"
+            placeholder="Knockmeal Foods, 2027 haulage terms"
             autoFocus
             autoComplete="off"
             onKeyDown={(e) => {

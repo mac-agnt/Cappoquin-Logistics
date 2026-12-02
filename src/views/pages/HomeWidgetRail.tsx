@@ -5,16 +5,18 @@ import { KPI_DEFS } from "../../logic/data";
 import BriefWidget from "./brief/BriefWidget";
 import { Ico } from "./work/Ico";
 import HomeBots from "./HomeBots";
+import { useOps, openOps } from "../../ops/store";
+import { derive } from "../../ops/derive";
+import { num } from "../../ops/time";
 
-/* Home's right rail: the flip clock, then the widgets the owner chose (Morning brief,
-   Agents, My work, Today's numbers, Site visits, Activity) as cards. Edit adds
+/* Home's right rail: the widgets the owner chose (Today by division, Morning brief,
+   Agents, My work, Today's numbers, Activity) as cards. Edit adds
    and removes them; every list and handler comes from v. */
 
 type Props = { v: any };
 
 type Task = { id: string; title: string; due: string; late?: boolean; checkOpacity: string; toggle: () => void };
 type MiniKpi = { label: string; value: string; delta: string; deltaColor: string };
-type Visit = { title: string; when: string; dot: string };
 type Event = { who: string; what: string; event: string; when: string; dot: string };
 type KpiDef = { label: string; hint: string };
 
@@ -192,7 +194,7 @@ function KpiWidget({ v, i, edit, leaving, remove }: W) {
               <span className="hm-kpi-value">{k.value}</span>
               <span className="hm-kpi-foot">
                 <span className={good ? "hm-delta is-good" : "hm-delta is-bad"}>
-                  <Arrow up={up} />
+                  {/^[+−-]/.test(k.delta) && <Arrow up={up} />}
                   {k.delta.replace(/^[+−-]/, "")}
                 </span>
                 <Spark values={sparkFor(key, up)} color={good ? "var(--accent)" : "var(--bad)"} />
@@ -206,34 +208,61 @@ function KpiWidget({ v, i, edit, leaving, remove }: W) {
   );
 }
 
-function VisitsWidget({ v, i, edit, leaving, remove }: W) {
-  const visits: Visit[] = v.visitWidget || [];
-  const flagged = visits.filter((x) => x.dot === "var(--warn)").length;
+/* Today by division: one row each for transport, warehousing and document storage, read live
+   from the operations store, so the numbers agree with the pages they open. */
+function DivisionsWidget({ i, edit, leaving, remove }: W) {
+  const s = useOps();
+  const d = derive(s);
+  const tr = d.transport;
+  const wh = d.warehouse;
+  const st = d.storage;
+  const inToday = wh.goodsIn.filter((o) => o.status !== "scheduled").length;
+  const outLeft = wh.goodsOut.filter((o) => o.status !== "dispatched" && o.status !== "loaded").length;
+  const rows = [
+    {
+      key: "transport", name: "Transport", sys: "Eureka",
+      big: num(d.dayRun) + " jobs", unit: "in today's run",
+      line: num(tr.deliveredToday.length) + " delivered, " + num(tr.outToday.length) + " out, " + num(tr.notReady.length) + " for tomorrow not ready",
+      flag: tr.notReady.length > 0,
+      go: () => openOps("Dispatch", {}),
+    },
+    {
+      key: "warehousing", name: "Warehousing", sys: "Navitas",
+      big: Math.round((wh.used / wh.capacity) * 100) + "%", unit: "of pallet spaces used",
+      line: inToday + " goods in today, " + outLeft + " orders to go out, " + wh.open.length + " open " + (wh.open.length === 1 ? "exception" : "exceptions"),
+      flag: wh.open.length > 0,
+      go: () => openOps("Warehousing", { whTab: wh.open.length ? "exceptions" : "overview" }),
+    },
+    {
+      key: "storage", name: "Document storage", sys: "Total Recall",
+      big: num(st.boxesHeld) + " boxes", unit: "held",
+      line: st.openRequests.length + " open " + (st.openRequests.length === 1 ? "request" : "requests") + (st.urgent.length ? ", " + st.urgent.length + " urgent today" : ""),
+      flag: st.urgent.length > 0,
+      go: () => openOps("Storage", { storageTab: "requests" }),
+    },
+  ];
   return (
     <Card
       className={cls("hm-w", edit && "is-edit", leaving && "is-leaving")}
       style={{ "--i": i } as CSSProperties}
-      title="Site visits this week"
-      meta={visits.length + " booked" + (flagged ? " · " + flagged + " needs an installer" : "")}
-      actions={edit ? <Remove what="Site visits" on={remove} /> : undefined}
+      title="Today by division"
+      meta="Read from Eureka, Navitas and Total Recall (simulated)"
+      actions={edit ? <Remove what="Today by division" on={remove} /> : undefined}
     >
-      {visits.map((x) => {
-        const [day, ...time] = x.when.split(" ");
-        const [what, ...where] = x.title.split(" · ");
-        return (
-          <div key={x.title} className="hm-visit">
-            <span className="hm-when">
-              <small>{day}</small>
-              <b>{time.join(" ")}</b>
+      <div className="hm-div">
+        {rows.map((r) => (
+          <button key={r.key} type="button" className="hm-div-row" onClick={r.go} aria-label={r.name + ": " + r.big + " " + r.unit + ". " + r.line + ". Open " + r.name}>
+            <span className="hm-div-head">
+              <b>{r.name}</b>
+              <small>{r.sys}</small>
             </span>
-            <span className="hm-visit-what">
-              <b>{what}</b>
-              {where.length > 0 && <small>{where.join(" · ")}</small>}
+            <span className="hm-div-big">
+              {r.big} <small>{r.unit}</small>
             </span>
-            <i className="hm-visit-dot" style={{ "--c": x.dot } as CSSProperties} aria-label={x.dot === "var(--warn)" ? "Needs an installer" : "Booked"} />
-          </div>
-        );
-      })}
+            <span className={cls("hm-div-line", r.flag && "is-flag")}>{r.line}</span>
+          </button>
+        ))}
+      </div>
     </Card>
   );
 }
@@ -278,6 +307,7 @@ export default function HomeWidgetRail({ v }: Props) {
   let n = 0;
   const w = (key: string, remove: () => void) => ({ v, i: n++, edit, leaving: !!out[key], remove: () => leave(key, remove) });
   const parts: ReactNode[] = [];
+  if (show.visits) parts.push(<DivisionsWidget key="visits" {...w("visits", v.removeVisits)} />);
   if (show.brief) {
     const p = w("brief", v.removeBrief);
     parts.push(<BriefWidget key="brief" v={v} index={p.i} leaving={p.leaving} onRemove={p.remove} />);
@@ -286,7 +316,6 @@ export default function HomeWidgetRail({ v }: Props) {
   if (show.inbox) parts.push(<HomeBots key="inbox" {...w("inbox", v.removeInbox)} />);
   if (show.work) parts.push(<WorkWidget key="work" {...w("work", v.removeWork)} />);
   if (show.kpi) parts.push(<KpiWidget key="kpi" {...w("kpi", v.removeKpi)} />);
-  if (show.visits) parts.push(<VisitsWidget key="visits" {...w("visits", v.removeVisits)} />);
   if (show.activity) parts.push(<ActivityWidget key="activity" {...w("activity", v.removeActivity)} />);
 
   return (

@@ -43,7 +43,7 @@ export default function Sales({ a, color, grid, series, openDrawer }: AreaProps)
       });
       const rest = series.cur[m] * 0.42;
       const restBefore = m > 0 ? series.cur[m - 1] * 0.42 : rest;
-      return { rows: list, rest: { key: "rest", name: "Every other account", sub: "Trade counter and walk-ins", value: rest, delta: M.pctChange(rest, restBefore), color: "var(--track)" } };
+      return { rows: list, rest: { key: "rest", name: "Every other account", sub: "Smaller accounts, booked by email", value: rest, delta: M.pctChange(rest, restBefore), color: "var(--track)" } };
     };
   }, [a, series, last]);
 

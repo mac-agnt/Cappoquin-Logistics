@@ -4,20 +4,42 @@ import type { ReactNode } from "react";
    the app it connects. Each is the owner's logo, used only to name that product.
    Sources: the "logos" set (gilbarbara/logos, CC0) and Simple Icons (CC0). Generated, so add a tool
    by adding an entry of the same shape: its viewBox, the tile colour its app icon sits on, and its
-   drawing. Keys are the tool's name in lower case with no spaces. */
+   drawing. Keys are the tool's name in lower case with no spaces.
+   Eureka, Navitas, Total Recall and Email are neutral wordmark tiles for now: placeholders until
+   the official marks are supplied. Print queue is not a product, so it gets a plain printer. */
 /* `body` takes a prefix for its gradient ids, so two copies of one logo on a page never share an id. */
 export type Mark = { name: string; viewBox: string; tile: string; body: (p: string) => ReactNode };
 
+
+/* Placeholder wordmark until the official mark is supplied: the product's name, set plainly on a neutral tile. */
+const wordmark = (lines: string[]) => () => (
+  <>
+    {lines.map((t, i) => (
+      <text key={t} x="32" y={lines.length === 1 ? 37.5 : 29 + i * 15} textAnchor="middle" fontSize={lines.length === 1 ? 15 : 14} fontWeight={700} letterSpacing="-0.3" fill="#1f2630">{t}</text>
+    ))}
+  </>
+);
+
 export const MARKS: Record<string, Mark> = {
-  xero: {
-    name: "Xero",
-    viewBox: "0 0 256 256",
-    tile: "#fff",
+  /* Placeholder until the official Eureka mark is supplied. */
+  eureka: { name: "Eureka", viewBox: "0 0 64 64", tile: "#eef1f4", body: wordmark(["Eureka"]) },
+  /* Placeholder until the official Navitas mark is supplied. */
+  navitas: { name: "Navitas", viewBox: "0 0 64 64", tile: "#eef1f4", body: wordmark(["Navitas"]) },
+  /* Placeholder until the official Total Recall mark is supplied. */
+  totalrecall: { name: "Total Recall", viewBox: "0 0 64 64", tile: "#eef1f4", body: wordmark(["Total", "Recall"]) },
+  /* The transport and records inboxes. Which mail system they run on is not stated, so no product mark. */
+  email: { name: "Email", viewBox: "0 0 64 64", tile: "#eef1f4", body: wordmark(["Email"]) },
+  /* Not a product: the transport office printer the run packs go to. */
+  printqueue: {
+    name: "Print queue",
+    viewBox: "0 0 24 24",
+    tile: "#eef1f4",
     body: () => (
-      <>
-        <path fill="#1fc0e7" d="M128.003 256C198.693 256 256 198.689 256 128C256 57.3 198.699 0 128.003 0S0 57.3 0 128c0 70.689 57.307 128 128.003 128" />
-        <path fill="#fff" d="m62.367 127.968l21.8-21.902a3.913 3.913 0 0 0-2.782-6.656c-1.052 0-2.036.41-2.776 1.166L56.821 122.38l-21.874-21.845a3.9 3.9 0 0 0-2.76-1.126a3.908 3.908 0 0 0-2.736 6.695l21.8 21.829l-21.788 21.845c-.763.762-1.184 1.752-1.184 2.805a3.913 3.913 0 0 0 3.909 3.914a3.87 3.87 0 0 0 2.759-1.138l21.845-21.857l21.76 21.771c.774.797 1.764 1.224 2.833 1.224a3.91 3.91 0 0 0 3.903-3.914c0-1.041-.398-2.02-1.138-2.76l-21.788-21.879zm129.599-.006a7.114 7.114 0 0 0 7.111 7.111c3.903 0 7.088-3.186 7.088-7.11c0-3.926-3.185-7.112-7.094-7.112c-3.908 0-7.088 3.186-7.088 7.111zm-13.454 0c0-11.35 9.216-20.594 20.56-20.594c11.32 0 20.553 9.245 20.553 20.594s-9.227 20.594-20.554 20.594c-11.338 0-20.56-9.233-20.56-20.594m-8.09 0c0 15.815 12.857 28.695 28.65 28.695s28.649-12.868 28.649-28.69c0-15.814-12.857-28.694-28.65-28.694c-15.798 0-28.649 12.874-28.649 28.695zm-2.03-28.2h-1.196c-3.612 0-7.094 1.138-10 3.385c-.399-1.74-1.969-3.072-3.835-3.072a3.87 3.87 0 0 0-3.868 3.891l.011 48.327c0 2.145 1.764 3.892 3.897 3.892a3.914 3.914 0 0 0 3.908-3.903v-29.719c0-9.898.91-13.903 9.375-14.961c.797-.097 1.639-.08 1.65-.08c2.31-.085 3.96-1.684 3.96-3.84a3.923 3.923 0 0 0-3.926-3.914zm-75.015 23.484c0-.114.012-.228.017-.33c2.265-8.988 10.388-15.627 20.054-15.627c9.785 0 17.977 6.792 20.138 15.94H93.372zm48.202-.74c-1.684-7.981-6.047-14.54-12.686-18.75c-9.716-6.178-22.54-5.837-31.915.853c-7.657 5.444-12.077 14.365-12.077 23.552c0 2.304.284 4.63.853 6.924c2.89 11.377 12.664 20.002 24.315 21.43c3.458.42 6.826.227 10.297-.683c3.003-.74 5.899-1.946 8.567-3.664c2.77-1.78 5.086-4.136 7.339-6.952c.034-.056.08-.096.125-.153c1.559-1.934 1.268-4.7-.438-6.008c-1.445-1.109-3.869-1.558-5.769.888c-.41.592-.87 1.195-1.365 1.792c-1.519 1.678-3.402 3.3-5.655 4.562a20.6 20.6 0 0 1-9.614 2.43c-11.366-.131-17.442-8.079-19.61-13.745a21 21 0 0 1-.87-3.3l-.057-.597h40.79c5.586-.125 8.59-4.079 7.759-8.59z" />
-      </>
+      <g fill="none" stroke="#1f2630" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7 9V3.5h10V9" />
+        <path d="M7 17.5H5a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-2" />
+        <path d="M7 14h10v6.5H7z" />
+      </g>
     ),
   },
   sage: {
@@ -27,16 +49,6 @@ export const MARKS: Record<string, Mark> = {
     body: () => (
       <>
         <path d="M2.702 5.316C1.167 5.316 0 6.48 0 7.972c0 1.635 1.167 2.267 2.46 2.655 1.224.387 1.804.818 1.804 1.666 0 .86-.64 1.465-1.477 1.465-.84 0-1.566-.604-1.566-1.535 0-.516.242-.647.242-.934 0-.33-.227-.574-.599-.574-.423 0-.864.647-.864 1.566 0 1.48 1.266 2.57 2.787 2.57 1.535 0 2.701-1.163 2.701-2.656 0-1.623-1.166-2.267-2.472-2.655-1.209-.372-1.792-.818-1.792-1.666 0-.845.626-1.45 1.463-1.45.867 0 1.565.617 1.577 1.465.016.388.285.617.599.617a.592.592 0 0 0 .61-.647c-.027-1.48-1.263-2.543-2.771-2.543zm6.171 9.52c.683 0 1.21-.23 1.21-.69a.57.57 0 0 0-.557-.574c-.2 0-.341.085-.668.085-.882 0-1.577-.76-1.577-1.65 0-.962.71-1.725 1.608-1.725 1.009 0 1.65.775 1.65 1.895v2.054c0 .36.284.604.625.604.327 0 .61-.244.61-.604v-2.097c0-1.72-1.178-2.984-2.858-2.984-1.566 0-2.86 1.22-2.86 2.856 0 1.58 1.282 2.83 2.817 2.83zm6.257 3.848c1.535 0 2.701-1.163 2.701-2.656 0-1.635-1.166-2.267-2.472-2.655-1.209-.387-1.792-.818-1.792-1.666s.64-1.465 1.463-1.465c.84 0 1.577.604 1.577 1.535 0 .519-.241.647-.241.934 0 .33.226.574.583.574.441 0 .882-.647.882-1.566 0-1.48-1.278-2.57-2.801-2.57-1.535 0-2.687 1.163-2.687 2.656 0 1.623 1.152 2.267 2.46 2.655 1.224.372 1.804.818 1.804 1.666 0 .86-.64 1.45-1.462 1.45-.883 0-1.566-.601-1.578-1.465-.015-.388-.3-.604-.598-.604-.327 0-.626.216-.61.631.011 1.499 1.247 2.546 2.77 2.546zm6.171-3.849c.795 0 1.424-.229 1.862-.503.426-.272.595-.504.595-.76 0-.272-.2-.516-.568-.516-.441 0-.795.66-1.877.66-.952 0-1.707-.76-1.707-1.722 0-.95.725-1.724 1.635-1.724.982 0 1.508.647 1.508 1.062 0 .116-.085.174-.2.174h-1.194c-.326 0-.568.216-.568.503 0 .314.242.546.568.546h1.636c.625 0 1.009-.33 1.009-.89 0-1.408-1.194-2.512-2.774-2.512-1.566 0-2.83 1.263-2.83 2.84s1.312 2.842 2.905 2.842z" fill="#00D639" />
-      </>
-    ),
-  },
-  hubspot: {
-    name: "HubSpot",
-    viewBox: "0 0 24 24",
-    tile: "#fff",
-    body: () => (
-      <>
-        <path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z" fill="#FF7A59" />
       </>
     ),
   },
@@ -116,7 +128,7 @@ export const MARKS: Record<string, Mark> = {
   },
 };
 
-/** The mark for a tool, by id or by the name people write ("HubSpot", "hubspot", "WhatsApp Business"). */
+/** The mark for a tool, by id or by the name people write ("Total Recall", "totalrecall", "WhatsApp Business"). */
 export const markOf = (tool: string): Mark | undefined => {
   const key = String(tool || "").trim().toLowerCase().replace(/\s+/g, "");
   return MARKS[key] || MARKS[key.replace(/business$/, "")];

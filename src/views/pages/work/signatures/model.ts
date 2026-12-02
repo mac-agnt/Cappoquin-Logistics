@@ -41,9 +41,10 @@ const WHERE = RAW.SIGN_WHERE as unknown as string;
 const SEEDS = RAW.SIGN_ENVELOPES as unknown as SeedEnv[];
 
 export const K = { envs: "sign:envelopes", open: "sign:open", filter: "sign:filter", toast: "sign:toast", mySig: "sign:signature" } as const;
-export const CASEY = "env-casey";
-const DONE = "Completed. Signed copy filed in Canvas › Signed documents";
-const MESSAGE = "Hi, please review and sign where marked. Any questions, ring me on 021 435 2210. Martin";
+/** The seeded envelope that signs itself a little after it is first opened (signData.js). */
+export const AUTO_SIGN = "env-knockmeal";
+const DONE = "Completed with demo signatures. Copy filed in Canvas › Signed documents";
+const MESSAGE = "Hi, please review and sign where marked. Any questions, ring me on 058 42 100. Thomas";
 
 /* ── time ─────────────────────────────────────────────── */
 export const MIN = 60000;
@@ -71,7 +72,7 @@ export function hex(seed: string, len: number) {
   while (out.length < len) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; out += (x >>> 0).toString(16).padStart(8, "0"); }
   return out.slice(0, len);
 }
-const codeFor = (id: string) => { const h = hex(id, 8).toUpperCase(); return `KB-${h.slice(0, 4)}-${h.slice(4)}`; };
+const codeFor = (id: string) => { const h = hex(id, 8).toUpperCase(); return `CQ-${h.slice(0, 4)}-${h.slice(4)}`; };
 const ipFor = (s: string) => {
   const h = parseInt(hex(s, 7), 16);
   return `${[86, 89, 37, 78][h % 4]}.${(h >> 3) % 250 + 3}.${(h >> 11) % 250 + 3}.${(h >> 19) % 250 + 3}`;
@@ -144,7 +145,7 @@ function build(seed: SeedEnv, now: number): Envelope {
   const editedAt = at(seed.editedAgo) ?? sentAt ?? now;
   const doneAt = seed.status === "signed" ? Math.max(...signers.map((s) => s.signedAt ?? 0)) : undefined;
   const audit: Audit[] = [{ at: (sentAt ?? editedAt) - 26 * MIN, text: `Created by ${ME.name}` }];
-  if (sentAt) audit.push({ at: sentAt, text: `Sent to ${names(signers.filter((s) => !s.me))}` });
+  if (sentAt) audit.push({ at: sentAt, text: `Sent to ${names(signers.filter((s) => !s.me))} (simulated)` });
   signers.forEach((s) => {
     if (s.viewedAt && !s.me) audit.push({ at: s.viewedAt, text: `Viewed by ${s.name}`, where: whereOf(s) });
     if (s.signedAt) audit.push({ at: s.signedAt, text: `Signed by ${s.name}`, where: whereOf(s) });
@@ -198,7 +199,7 @@ function fileInCanvas(e: Envelope) {
     url: e.doc.kind === "seed" ? undefined : e.doc.url,
     body: [
       ...(def ? [def.intro] : []),
-      "Signed by " + names(e.signers) + ". Envelope " + e.code + ", completed " + fmtStamp(e.doneAt ?? Date.now()) + ".",
+      "Demo signatures: " + names(e.signers) + ". Envelope " + e.code + ", completed " + fmtStamp(e.doneAt ?? Date.now()) + ".",
       "The certificate of completion, with every view and signature and where it came from, is kept with this copy.",
     ],
   };
@@ -279,12 +280,12 @@ export function walkOthers(id: string, firstDelay = 4000) {
     window.setTimeout(() => { armed.delete(key); signedBy(id, s.id); }, t0 + 6000);
   });
 }
-let caseyArmed = false;
-/** The seeded Casey envelope signs itself about 20 seconds after you first open it. */
-export function armCasey() {
-  if (caseyArmed) return;
-  caseyArmed = true;
-  walkOthers(CASEY, 14000);
+let autoArmed = false;
+/** The seeded Knockmeal envelope signs itself about 20 seconds after you first open it. */
+export function armAutoSign() {
+  if (autoArmed) return;
+  autoArmed = true;
+  walkOthers(AUTO_SIGN, 14000);
 }
 
 /* ── actions ──────────────────────────────────────────── */
@@ -301,9 +302,9 @@ export function send(id: string) {
     ...x, status: "waiting", sentAt: now, editedAt: now,
     signers: x.signers.map((s) => ({ ...s, state: "waiting" as const, viewedAt: undefined, signedAt: undefined })),
     fields: x.fields.map((f) => ({ ...f, value: undefined })),
-    audit: [...x.audit, { at: now, text: others.length ? `Sent to ${names(others)}` : "Ready for your signature" }],
+    audit: [...x.audit, { at: now, text: others.length ? `Sent to ${names(others)} (simulated)` : "Ready for your signature" }],
   }));
-  toast(others.length ? `Sent to ${others.length} ${others.length === 1 ? "person" : "people"}` : "Ready for your signature");
+  toast(others.length ? `Ready for ${others.length} ${others.length === 1 ? "signer" : "signers"}. Demo only: nothing is emailed` : "Ready for your signature");
   walkOthers(id);
 }
 export function remind(id: string) {
@@ -311,8 +312,8 @@ export function remind(id: string) {
   const left = e?.signers.filter((s) => !s.me && s.state !== "signed") ?? [];
   if (!e || !left.length) return;
   const now = Date.now();
-  patch(id, (x) => ({ ...x, audit: [...x.audit, { at: now, text: `Reminder sent to ${names(left)}` }] }));
-  toast(`Reminder sent to ${names(left)}`);
+  patch(id, (x) => ({ ...x, audit: [...x.audit, { at: now, text: `Reminder for ${names(left)} (simulated)` }] }));
+  toast(`Reminder prepared for ${names(left)}. Demo only: nothing is emailed`);
 }
 export function voidEnv(id: string) {
   const now = Date.now();
@@ -337,8 +338,8 @@ export function addSigner(id: string, name: string, email: string): string {
     let fields = e.fields;
     /* On a document with a signature block, drop the signer's fields into their column. */
     if (e.doc.kind === "seed" && DOCS[e.doc.key]) {
-      const us = Math.max(0, DOCS[e.doc.key].sides.findIndex((x) => /Kilbride/i.test(x)));
-      const party = /@kilbridegroup\.ie$/i.test(email) ? us : 1 - us;
+      const us = Math.max(0, DOCS[e.doc.key].sides.findIndex((x) => /Cappoquin/i.test(x)));
+      const party = /@cappoquinlogistics\.example$/i.test(email) ? us : 1 - us;
       if (!e.signers.some((x) => x.party === party)) {
         s = { ...s, party };
         fields = [...fields, ...blockFields(sid, party)];
@@ -442,7 +443,7 @@ export function download(e: Envelope) {
     + `table{width:100%;border-collapse:collapse;margin:18px 0}td{border-top:1px solid #e2e5e8;padding:10px 8px;vertical-align:top;font-size:13px}`
     + `th{text-align:left;font-size:11px;color:#6c737a;font-weight:500;padding:0 8px 6px}.sig{font-family:"Mrs Saint Delafield",cursive;font-size:34px;color:#1d2b64}`
     + `small,.meta{color:#6c737a}code{font-size:12px;word-break:break-all}section{border-top:2px solid #1f2327;margin-top:28px;padding-top:12px}</style></head><body>`
-    + `<h1>Certificate of completion</h1><p class="meta">${esc(e.title)} · Envelope ${e.code} · Completed ${e.doneAt ? fmtStamp(e.doneAt) : ""}</p>`
+    + `<h1>Certificate of completion (demo signatures)</h1><p class="meta">${esc(e.title)} · Envelope ${e.code} · Completed ${e.doneAt ? fmtStamp(e.doneAt) : ""}</p>`
     + `<table><tr><th>Signer</th><th>Signature</th><th>Viewed</th><th>Signed</th></tr>${rows}</table>`
     + `<p class="meta">Document hash (SHA-256)<br><code>${e.hash}</code></p><section>${body}</section>`
     + `<section><b>Activity</b><ul>${audit}</ul></section></body></html>`;

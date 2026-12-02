@@ -2,10 +2,12 @@ import { Seg } from "../components/ui";
 import { usePersist } from "../components/usePersist";
 import type { Ev } from "./pages/work/calendar/model";
 import * as M from "./topbar/model";
+import { openOps, openPage, setView, useOps } from "../ops/store";
+import type { ViewMode } from "../ops/types";
 import "../styles/me.css";
 
-/* The signed-in card at the foot of the rail: who you are and how reachable you
-   are. Available lets everything through; Focus holds anything that isn't urgent
+/* The signed-in card at the foot of the rail: who you are, which view you work in
+   (management or operations) and how reachable you are. Available lets everything through; Focus holds anything that isn't urgent
    until the next meeting (or an hour); Away hands approvals to your delegate.
    The top-bar island and Team today read the same status. */
 
@@ -25,6 +27,35 @@ function useStatus() {
     else setStatus({ mode: id as M.Mode });
   };
   return { status, pick };
+}
+
+const VIEWS = [
+  { id: "management", label: "Management" },
+  { id: "operations", label: "Operations" },
+];
+const VIEW_NOTE: Record<ViewMode, string> = {
+  management: "Home and Briefing first: the three divisions and what needs you.",
+  operations: "Working queues first: intake, dispatch, pricing and POD.",
+};
+
+/** Management or operations: where Pulse opens you and which queues lead. */
+export function MeView() {
+  const s = useOps();
+  const pick = (id: string) => {
+    const v = id as ViewMode;
+    if (v === s.view) return;
+    setView(v);
+    if (v === "operations") openOps("Transport", { transportTab: "intake" });
+    else openPage("Home");
+  };
+  return (
+    <div className="me-status me-view">
+      <Seg size="sm" label="Your view" value={s.view} onPick={pick} items={VIEWS} />
+      <p className="me-status-note" key={s.view}>
+        {VIEW_NOTE[s.view]}
+      </p>
+    </div>
+  );
 }
 
 const WORD: Record<M.Mode, string> = { available: "Available", focus: "Focus", away: "Away" };

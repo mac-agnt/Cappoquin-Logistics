@@ -248,7 +248,7 @@ function IntegrationsPanel({ m, fixes, setFix, record, onReconnected }: {
   const tones = cards.map((it) => (fixes[it.name]?.connected ? "ok" : toneOfStyle(it.statusStyle)));
   const count = (t: Tone) => tones.filter((x) => x === t).length;
   const stats: [string, number, Tone | undefined][] = [
-    ["Connected", count("ok"), "ok"],
+    ["Simulated in this demo", count("ok"), "ok"],
     ["Read or write only", count("warn"), "warn"],
     ["Disconnected", count("bad"), "bad"],
     ["Not connected", count("neutral"), undefined],
@@ -284,7 +284,7 @@ function IntegrationsPanel({ m, fixes, setFix, record, onReconnected }: {
           const on = /background:var\(--accent\)/.test(String(it.toggleTrackStyle));
           const tint = /;color:([^;]+)/.exec(String(it.appTileStyle))?.[1]?.trim() || "var(--ink)";
           const working = busy === it.name;
-          const action = tone === "bad" ? "Reconnect" : tone === "neutral" ? "Connect" : "Sync now";
+          const action = tone === "bad" ? "Reconnect" : tone === "neutral" ? "Connect" : "Run demo sync";
           return (
             <Card key={it.name} className="ad-int" style={{ "--i": i } as CSSProperties}>
               <div className="ad-int-body">
@@ -311,7 +311,7 @@ function IntegrationsPanel({ m, fixes, setFix, record, onReconnected }: {
                 </div>
                 <p className="ad-int-sync">
                   <Ico d={CLOCK} size={12} sw={1.9} />
-                  {fix?.synced ? `Synced at ${fix.synced}` : it.lastSync}
+                  {fix?.synced ? `Demo sync at ${fix.synced} (simulated)` : it.lastSync}
                 </p>
                 <p className="ad-int-blurb">{it.blurb}</p>
                 <div className="ad-int-tags">

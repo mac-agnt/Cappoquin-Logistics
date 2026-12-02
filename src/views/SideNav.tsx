@@ -98,8 +98,9 @@ type Pin = { key: string; label: string; sub: string; d: string; swatch?: string
    - Top: a New menu (create anything) and search. They stay put; the list under them scrolls,
      so the signed-in card below the rail never leaves the screen.
    - Home and Briefing, then anything you have pinned.
-   - The groups: Dashboards (Overview and one per area, then Add dashboard) and Workspace
-     (Agents, Approvals, Records, Work, Activity). Each folds down to just the page you are on.
+   - The groups: Dashboards (Overview and one per area, then Add dashboard), Workspace
+     (Agents, Approvals, Records, Work, Activity) and Operations (the Cappoquin pages).
+     Each folds down to just the page you are on.
    Records, Work and Agents nest their tabs; the group you are in opens by itself.
    Hover any row for its pin. One highlight slides to whatever is active. */
 export default function SideNav({ side, open, create, onSearch }: { side: Side; open: boolean; create: MenuItem[]; onSearch: () => void }) {
@@ -108,7 +109,8 @@ export default function SideNav({ side, open, create, onSearch }: { side: Side; 
   const placed = useRef(false);
   const [groups, setGroups] = useState<Record<string, boolean>>({});
   const [pins, setPins] = useStored<string[]>("pulse.rail.pins", []);
-  const [folds, setFolds] = useStored<Record<string, boolean>>("pulse.rail.folds", {});
+  // Dashboards starts folded so the Operations group sits on screen; the owner can open it.
+  const [folds, setFolds] = useStored<Record<string, boolean>>("pulse.rail.folds", { dashboards: true });
   // The list scrolls inside the rail. Whichever end has more to show gets a fade.
   const topEdge = useRef<HTMLSpanElement>(null);
   const endEdge = useRef<HTMLSpanElement>(null);
@@ -224,6 +226,7 @@ export default function SideNav({ side, open, create, onSearch }: { side: Side; 
         <button
           type="button"
           className="sn-row"
+          aria-label={open ? undefined : it.label}
           data-on={on ? "1" : undefined}
           data-in={it.within ? "1" : undefined}
           aria-current={on ? "page" : undefined}

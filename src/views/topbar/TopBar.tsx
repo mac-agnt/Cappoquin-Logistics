@@ -4,6 +4,8 @@ import { Menu, Seg, type MenuItem } from "../../components/ui";
 import Island from "./Island";
 import TeamNow from "./TeamNow";
 import "../../styles/topbar.css";
+import { setUi, useOps } from "../../ops/store";
+import { opsNavFor } from "../../ops/nav";
 
 type RailKid = { key: string; label: string; active: boolean; go: () => void };
 type RailItem = { key: string; label: string; active: boolean; within: boolean; children: RailKid[] | null; go: () => void };
@@ -95,7 +97,12 @@ function useTrail(side: Side, goSettings: () => void) {
    so it swaps for another dashboard. */
 function Crumbs({ v }: { v: any }) {
   const side: Side = v.side;
-  const crumbs: string[] = v.crumbs || [];
+  const ops = useOps();
+  // Operational pages keep their tabs in the ops store; the last crumb names the tab and switches it.
+  const opsNav = v.opsPage ? opsNavFor(v.opsPage) : undefined;
+  const opsKey = opsNav && opsNav.uiKey && opsNav.tabs.length ? opsNav.uiKey : null;
+  const opsTab = opsKey ? opsNav!.tabs.find((t) => t.id === (ops.ui as unknown as Record<string, string>)[opsKey]) || opsNav!.tabs[0] : null;
+  const crumbs: string[] = (v.crumbs || []).concat(opsTab && v.crumbs?.length === 2 ? [opsTab.label] : []);
   if (!side || !crumbs.length) return null;
   const all = side.top.concat(side.dash);
   // The page crumb swaps for a sibling in its own rail group (Dashboards, Workspace), or the top rows.
@@ -111,6 +118,7 @@ function Crumbs({ v }: { v: any }) {
         ...side.groups.flatMap((g) => ["divider" as const, ...g.items.map((it) => pick(it.label, here(it), it.go))]),
       ];
     if (i === 1) return page ? group.map((it) => pick(it.label, here(it), it.go)) : null;
+    if (i === 2 && opsTab && opsKey) return opsNav!.tabs.map((t) => pick(t.label, t.id === opsTab.id, () => setUi({ [opsKey]: t.id })));
     if (i === 2 && page?.children) return page.children.map((c) => pick(c.label, c.active, c.go));
     if (i === 2 && v.isDashboard) return (v.aspects || []).map((x: { label: string; active: boolean; pick: () => void }) => pick(x.label, x.active, x.pick));
     return null;

@@ -14,7 +14,7 @@ type Answer = {
   effect?: string;
   cols?: string[];
   rows?: string[][];
-  actions?: [string, number][];
+  actions?: [string, number, (() => void)?][];
   confirm?: boolean;
   confirmSummary?: string;
 };
@@ -266,7 +266,8 @@ export default function HeliosMini({ v }: Props) {
                     );
                   // The answer's rows and actions come from the same lookup that wrote its text.
                   const q = i > 0 && isYou(thread[i - 1]) ? str(thread[i - 1].text) : "";
-                  const found = q ? (pickAnswer(q) as unknown as Answer) : null;
+                  // Ops answers are kept on the message (they read live state); the rest are looked up again.
+                  const found = m.ans ? (m.ans as Answer) : q ? (pickAnswer(q) as unknown as Answer) : null;
                   const a = found && found.text === m.text ? found : null;
                   const rows = a ? answerRows(a) : { kv: false, items: [] as Row[] };
                   const acts = a ? [...(a.actions || [])].sort((x, y) => y[1] - x[1]) : [];
@@ -308,8 +309,8 @@ export default function HeliosMini({ v }: Props) {
                       )}
                       {acts.length > 0 && (
                         <div className="ag-ans-acts">
-                          {acts.map(([label, primary]) => (
-                            <Btn key={label} size="sm" variant={primary ? "primary" : "secondary"} onClick={() => askLater(label)}>
+                          {acts.map(([label, primary, run]) => (
+                            <Btn key={label} size="sm" variant={primary ? "primary" : "secondary"} onClick={() => (typeof run === "function" ? run() : askLater(label))}>
                               {label}
                             </Btn>
                           ))}

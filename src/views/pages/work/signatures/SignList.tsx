@@ -62,7 +62,7 @@ export function SignList({ v, list }: { v: any; list: M.Envelope[] }) {
           <>
             {waiting ? `${waiting} waiting for signatures` : "Nothing waiting for signatures"}
             {mine ? `, ${mine} on you` : ""}
-            {` · ${signed} signed. Signed copies are filed in Canvas.`}
+            {` · ${signed} signed. Demo signatures, filed in Canvas.`}
           </>
         }
         actions={<Btn icon={<Ico d="folder" size={15} />} onClick={() => M.openSignedFolder(v)}>Signed documents</Btn>}
@@ -72,7 +72,7 @@ export function SignList({ v, list }: { v: any; list: M.Envelope[] }) {
         <span className="sg-drop-tile"><Ico d="signDoc" size={22} sw={1.6} /></span>
         <div className="sg-drop-text">
           <h2>{over ? "Drop it to start an envelope" : "Drop a PDF here to send it for signature"}</h2>
-          <p>Contracts, proposals, NDAs, up to 40 MB. A photo of a page works too.</p>
+          <p>Haulage terms, storage agreements, SLAs and retrieval authorisations, up to 40 MB. A photo of a page works too.</p>
         </div>
         <div className="sg-drop-actions">
           <Btn variant="primary" icon={<Ico d="upload" size={15} />} onClick={() => input.current?.click()} disabled={busy}>

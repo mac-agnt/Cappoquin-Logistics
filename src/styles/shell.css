@@ -148,3 +148,13 @@ button.sn-section:hover .sn-section-chev{opacity:1}
 .sn-add:hover{color:var(--ink)}
 .sn-add:hover .sn-add-glyph{transform:rotate(90deg);border-style:solid}
 @media (prefers-reduced-motion:reduce){.sn-swatch,.sn-add-glyph{transition:none}}
+
+/* Cappoquin brand in the rail: the official logo when open, its mark when shut. */
+.rail-logo{flex:none;display:block;padding:0;border:0;background:none;border-radius:8px;overflow:hidden;cursor:pointer;line-height:0;transition:transform .2s var(--ease)}
+.rail-logo img{display:block;width:112px;height:auto}
+.rail-logo:focus-visible,.rail-mark:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.rail-mark{width:36px;height:36px;flex:none;padding:0;border:0;border-radius:var(--cta-r,11px);overflow:hidden;cursor:pointer;line-height:0;background:none}
+.rail-mark img{display:block;width:36px;height:36px}
+.rail-brand-sub{display:flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.15}
+.rail-brand-sub span{font-size:10.5px;font-weight:500;color:var(--faint)}
+.rail-brand-sub b{font-size:13px;font-weight:600;letter-spacing:-.2px;color:var(--ink)}

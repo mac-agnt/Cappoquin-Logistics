@@ -97,7 +97,7 @@ export default function Metrics({ v }: { v: any }) {
         <header className="mx-head">
           <div className="mx-head-text">
             <h1>Dashboards</h1>
-            <p>Revenue, cash and delivery across the business, set against the same months last year.</p>
+            <p>Transport, warehousing and document storage, set against the same months last year.</p>
           </div>
           <div className="mx-head-actions">
             <button type="button" className={v.kpiEdit ? "mx-btn is-on" : "mx-btn"} onClick={v.toggleKpiEdit} aria-pressed={!!v.kpiEdit}>

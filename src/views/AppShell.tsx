@@ -1,11 +1,22 @@
-import { Fragment } from "react";
+import { Fragment, useEffect } from "react";
 import { arr, cat, css, cx, txt } from "../runtime/template";
 import AgentFace from "../components/AgentFace";
 import SideNav from "./SideNav";
 import type { MenuItem } from "../components/ui";
-import { ICONS } from "../logic/data";
+import { ICONS, OWNER } from "../logic/data";
+import { bindNavigator } from "../ops/store";
+import logoUrl from "../assets/cappoquin-logo.svg";
+import markUrl from "../assets/cappoquin-mark.svg";
+import Transport from "./pages/ops/Transport";
+import Dispatch from "./pages/ops/Dispatch";
+import Pricing from "./pages/ops/Pricing";
+import Pod from "./pages/ops/Pod";
+import Warehousing from "./pages/ops/Warehousing";
+import Storage from "./pages/ops/Storage";
+import Customers from "./pages/ops/Customers";
+import Finance from "./pages/ops/Finance";
 import TopBar from "./topbar/TopBar";
-import { MeMini, MeRow, MeStatus } from "./MeCard";
+import { MeMini, MeRow, MeStatus, MeView } from "./MeCard";
 import Metrics from "./pages/metrics/Metrics";
 import Home from "./pages/Home";
 import Brief from "./pages/brief/Brief";
@@ -70,6 +81,11 @@ function createMenu(v: any): MenuItem[] {
 }
 
 export default function AppShell({ v }: Props) {
+  // Any ops page, Helios answer or agent opens records through Pulse's own router.
+  const navGo = v.navGo;
+  useEffect(() => {
+    if (navGo) bindNavigator(navGo);
+  }, [navGo]);
   return (
     <>
     <div data-theme={v.theme} style={{"fontFamily":"var(--ui)","position":"relative","display":"flex","height":"calc(100 * var(--avh))","overflow":"hidden","background":"var(--bg)","color":"var(--ink)",...v.rootVars}}>
@@ -78,16 +94,18 @@ export default function AppShell({ v }: Props) {
       </div>
       <nav data-rail-nav="1" style={css(v.railOuter)}>
         <div className={v.railOpen ? "rail-brand" : undefined} style={css(cat(v.railRowStyle, v.railOpen ? "" : "margin-bottom:18px"))}>
-          <button className={cx("ix0", "ix1")} onClick={v.toggleRail} title={v.railLabel} style={{"width":"36px","height":"36px","flex":"none","border":"0","borderRadius":"var(--cta-r,11px)","background":"var(--accent-fill,var(--accent))","color":"var(--on-accent)","boxShadow":"var(--accent-glow,none)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600","padding":"0","transition":"transform .2s var(--ease)"}}>
-            {"K"}
-          </button>
-          <span style={css(v.brandStyle)}>
-            <span style={{"display":"block","fontSize":"15px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)"}}>
-              {"Kilbride Group"}
-            </span>
-            <span style={{"display":"block","marginTop":"2px","fontSize":"9px","fontWeight":"500","letterSpacing":".16em","color":"var(--accent)"}}>
-              {"PULSE · OPERATIONS"}
-            </span>
+          {v.railOpen ? (
+            <button className="rail-logo" onClick={v.toggleRail} title={v.railLabel} aria-label={"Cappoquin Logistics. " + v.railLabel}>
+              <img src={logoUrl} alt="Cappoquin Logistics & Document Storage" width={112} height={43} />
+            </button>
+          ) : (
+            <button className={cx("ix0", "ix1", "rail-mark")} onClick={v.toggleRail} title={v.railLabel} aria-label={"Cappoquin Logistics. " + v.railLabel}>
+              <img src={markUrl} alt="" width={36} height={36} />
+            </button>
+          )}
+          <span style={css(v.brandStyle)} className="rail-brand-sub">
+            <span>{"Powered by"}</span>
+            <b>{"Pulse"}</b>
           </span>
           {v.railOpen && (
             <>
@@ -106,6 +124,7 @@ export default function AppShell({ v }: Props) {
           <>
             <div className="me-card">
               <MeRow />
+              <MeView />
               <MeStatus />
               <button className="ix4" onClick={v.goSettings} onPointerEnter={v.setBtnIn} onPointerLeave={v.setBtnOut} style={{"position":"relative","width":"100%","height":"44px","marginTop":"12px","display":"flex","alignItems":"center","gap":"10px","padding":"0 5px 0 16px","background":"var(--surface-2)","border":"1px solid var(--border)","borderRadius":"999px","color":"var(--ink)","fontSize":"14px","fontWeight":"600","letterSpacing":"-.1px","cursor":"pointer","overflow":"hidden","isolation":"isolate","boxShadow":"0 1px 0 rgba(255,255,255,.05) inset,0 2px 8px rgba(0,0,0,.18)","transition":"border-color .4s var(--ease)"}}>
                 <span style={css(v.setDotStyle)} />
@@ -145,10 +164,10 @@ export default function AppShell({ v }: Props) {
               <MeMini />
               <span style={css(v.brandStyle)}>
                 <span style={{"display":"block","fontSize":"14px","fontWeight":"500","color":"var(--ink)"}}>
-                  {"Martin Kilbride"}
+                  {OWNER.name}
                 </span>
                 <span style={{"display":"block","marginTop":"2px","fontSize":"12px","color":"var(--faint)"}}>
-                  {"Kilbride Group · Owner"}
+                  {OWNER.org + " · " + OWNER.role}
                 </span>
               </span>
             </div>
@@ -187,6 +206,14 @@ export default function AppShell({ v }: Props) {
           {v.isAgents && !v.agentsApprovals && !v.agentsOrg && <Agents v={v} />}
           {v.agentsOrg && <OrgChart v={v} />}
           {v.agentsApprovals && <AgentsApprovals v={v} />}
+          {v.opsPage === "Transport" && <Transport />}
+          {v.opsPage === "Dispatch" && <Dispatch />}
+          {v.opsPage === "Pricing" && <Pricing />}
+          {v.opsPage === "POD" && <Pod />}
+          {v.opsPage === "Warehousing" && <Warehousing />}
+          {v.opsPage === "Storage" && <Storage />}
+          {v.opsPage === "Customers" && <Customers />}
+          {v.opsPage === "Finance" && <Finance />}
         </div>
       </main>
       {v.showFab && (

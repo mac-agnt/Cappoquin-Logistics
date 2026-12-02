@@ -85,10 +85,10 @@ function Paper({ doc, env, page, total, clauses, start }: { doc: M.DocDef; env: 
         <>
           <div className="sg-lh">
             <div>
-              <div className="sg-mark">{doc.org ?? "KILBRIDE GROUP"}</div>
-              {!doc.org && <div className="sg-tag">Plumbing and heating supplies</div>}
+              <div className="sg-mark">{doc.org ?? "CAPPOQUIN LOGISTICS"}</div>
+              {!doc.org && <div className="sg-tag">Logistics and document storage</div>}
             </div>
-            <div className="sg-addr">{doc.addr ?? "Little Island, Cork"}<br />Ref {doc.ref}</div>
+            <div className="sg-addr">{doc.addr ?? "Shandon Industrial Estate, Dungarvan"}<br />Ref {doc.ref}</div>
           </div>
           <h3 className="sg-title">{doc.title}</h3>
           <div className="sg-dated">Dated {M.fmtDate(env.sentAt ?? env.editedAt)}</div>
@@ -218,7 +218,7 @@ function Filled({ f, code }: { f: M.Field; code: string }) {
   if (f.type === "signature" || f.type === "initials") {
     return (
       <>
-        {f.type === "signature" && <span className="sg-f-cap">Signed in Pulse · {code.slice(3)}</span>}
+        {f.type === "signature" && <span className="sg-f-cap">Demo signature · {code.slice(3)}</span>}
         {v.startsWith("data:")
           ? <img className="sg-f-img" src={v} alt="Signature" draggable={false} />
           : <span className={"sg-f-sig" + (f.type === "initials" ? " is-ini" : "")}>{v}</span>}

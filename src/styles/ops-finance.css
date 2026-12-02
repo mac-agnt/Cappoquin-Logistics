@@ -1,0 +1,78 @@
+/* Finance page (src/views/pages/ops/Finance.tsx and finance/). Prefix fi-.
+   Tokens only. No vw/vh and no @media width breakpoints: container queries on the page
+   (.ui-page is container "page"). */
+
+.fi-body{display:flex;flex-direction:column}
+.fi-lead{margin:0 2px 14px;max-width:96ch;font-size:13.5px;line-height:1.55;color:var(--body)}
+.fi-card{margin-bottom:12px}
+.fi-card .ui-card-head{margin-bottom:0}
+
+/* the four billing buckets */
+.fi-buckets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.fi-bucket{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:15px 18px 14px;border:1px solid var(--border);border-radius:var(--card-r,18px);
+  background:var(--surface);box-shadow:var(--card-shadow);font:inherit;text-align:left;color:var(--body);cursor:pointer;
+  transition:border-color .18s var(--ease),transform .18s var(--ease),background-color .18s var(--ease);animation:springIn .5s var(--ease) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.fi-bucket:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.fi-bucket:active{transform:translateY(0)}
+.fi-bucket:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+.fi-bucket.is-on{border-color:var(--accent-line);background:var(--accent-faint);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.fi-bucket-label{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:550;color:var(--dim)}
+.fi-bucket-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mid);flex:none}
+.fi-bucket.is-warn .fi-bucket-label::before{background:var(--warn)}
+.fi-bucket.is-ok .fi-bucket-label::before{background:var(--ok)}
+.fi-bucket.is-on .fi-bucket-label{color:var(--ink)}
+.fi-bucket-count{margin-top:2px;font-size:28px;font-weight:600;letter-spacing:-1px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.fi-bucket-value{font-size:12.5px;line-height:1.4;color:var(--dim)}
+.fi-bucket-value b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fi-bucket small{font-size:11.5px;line-height:1.4;color:var(--faint)}
+
+/* tables */
+.fi-table .ui-tr{min-height:48px;gap:12px;padding:6px 18px}
+.fi-table .ui-tr.is-head{min-height:34px;padding-top:0;padding-bottom:0}
+.fi-table .is-num-head{justify-self:end;text-align:right}
+.fi-two{display:flex;flex-direction:column;gap:1px;min-width:0}
+.fi-two>span,.fi-two>small,.fi-two>.op-link{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi-two>.op-link{align-self:flex-start;max-width:100%}
+.fi-two>small{font-size:12px;color:var(--faint)}
+.fi-cell{display:contents}
+.fi-est{color:var(--dim)}
+.fi-ok{font-size:12.5px;font-weight:550;color:var(--ok)}
+.fi-strong{color:var(--ink);font-weight:550}
+.fi-mono{font-family:var(--mono);font-size:12.5px}
+.fi-chips{display:flex;flex-wrap:wrap;gap:6px;white-space:normal}
+.fi-cap{margin:0;padding:10px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--faint)}
+.fi-more{display:block;width:100%;height:38px;border:0;border-top:1px solid var(--border);background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;transition:background-color .16s var(--ease)}
+.fi-more:hover{background:var(--accent-faint)}
+.fi-more:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}
+
+.fi-toolbar{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.fi-bulk{height:32px;animation:springIn .24s var(--ease) both}
+.fi-bulk .ui-btn{height:26px}
+.fi-held{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.fi-held b{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.fi-foot{display:flex;flex-direction:column;gap:2px;padding:10px 18px 12px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.5;color:var(--dim)}
+.fi-foot b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fi-foot .op-sim{margin:0}
+
+/* batches */
+.fi-batch-row{width:100%;border:0;border-top:1px solid var(--border);background:none;font:inherit;text-align:left;color:inherit}
+.fi-batch-row:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}
+.fi-chev{display:inline-flex;color:var(--faint)}
+.fi-chev svg{transition:transform .18s var(--ease)}
+.fi-batch-row[aria-expanded="true"] .fi-chev svg{transform:rotate(90deg)}
+.fi-batch-jobs{padding:0 0 2px 30px;border-top:1px solid var(--border);background:var(--surface-faint,var(--surface-2));animation:fadeIn .2s var(--ease) both}
+.fi-batch-jobs .ui-tr{min-height:42px}
+.fi-batch-jobs .ui-tr:first-child{border-top:0}
+
+/* narrow: buckets in two columns, then one; wide tables scroll inside their card */
+@container page (max-width:900px){
+  .fi-buckets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fi-card .ui-table{overflow-x:auto;scrollbar-width:thin}
+  .fi-card .fi-table>.ui-tr,.fi-card .fi-table>.fi-batch{min-width:640px}
+  .fi-card .fi-table>.fi-more{min-width:640px}
+}
+@container page (max-width:520px){
+  .fi-buckets{grid-template-columns:minmax(0,1fr)}
+  .fi-toolbar{justify-content:flex-start}
+}

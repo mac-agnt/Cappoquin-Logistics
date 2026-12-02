@@ -5,7 +5,7 @@ import * as M from "../model";
 import { MiniLine, UptimeBars, type Day } from "../viz";
 import { sum, type AreaProps } from "./types";
 
-const MODULE_OF: Record<string, string> = { "visit escalation": "site-visits" };
+const MODULE_OF: Record<string, string> = { "pod matching": "pod", "docket print": "dispatch" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /* Development: a status page for the automations Pulse runs, the modules on a
@@ -163,7 +163,7 @@ export default function Development({ a, color, series }: AreaProps) {
                     </span>
                     <div className="ma-rel-card">
                       <b>{m.name}</b>
-                      <small>{avail ? m.adds : (m.version === "—" ? "1.0.0" : m.version) + " · " + m.adds}</small>
+                      <small>{avail ? m.adds : (m.version === "None" ? "1.0.0" : m.version) + " · " + m.adds}</small>
                       {avail ? (
                         <Btn size="sm" variant="secondary" onClick={install} disabled={installing === "busy"}>
                           {installing === "busy" ? "Installing…" : "Install"}

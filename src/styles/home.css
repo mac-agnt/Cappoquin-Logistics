@@ -272,3 +272,17 @@
   .hm-think{animation:none;background:none;color:var(--dim)}
   .hm-bar::after{animation:none}
 }
+
+/* Today by division (Cappoquin): three rows, each opens its operational page. */
+.hm-div{display:flex;flex-direction:column}
+.hm-div-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;padding:11px 2px;border:0;border-top:1px solid var(--border);background:none;text-align:left;color:var(--body);cursor:pointer;border-radius:0;transition:background .18s var(--ease)}
+.hm-div-row:first-child{border-top:0;padding-top:4px}
+.hm-div-row:hover{background:var(--surface-2)}
+.hm-div-row:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px;border-radius:8px}
+.hm-div-head{display:flex;align-items:baseline;gap:8px;min-width:0}
+.hm-div-head b{font-size:13px;font-weight:600;color:var(--ink)}
+.hm-div-head small{font-size:11px;color:var(--faint)}
+.hm-div-big{font-size:15px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.hm-div-big small{font-size:11px;font-weight:500;color:var(--dim)}
+.hm-div-line{grid-column:1 / -1;font-size:12px;line-height:1.45;color:var(--dim)}
+.hm-div-line.is-flag{color:var(--body)}

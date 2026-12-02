@@ -1,17 +1,19 @@
 /* Signatures (Work › Signatures): seed data for the e-sign tab.
    Re-skin per client like data.js: people, documents and wording all live here.
-   Times are minutes before the page loads, so the demo always reads as recent. */
+   Times are minutes before the page loads, so the demo always reads as recent.
+   Cappoquin Logistics: every signature here is a demo signature and nothing is sent anywhere.
+   Rates and charges are never written into a document: they sit in a schedule the parties agree. */
 
 const D = 1440, H = 60;
 
 /* Who is signed in. Envelopes with this email show "Your turn to sign". */
-export const SIGN_ME = { name: "Martin Kilbride", email: "martin@kilbridegroup.ie" };
+export const SIGN_ME = { name: "Thomas Kiely", email: "thomas@cappoquinlogistics.example" };
 
 /* One colour per signer, in the order they are added. Muted enough to read on dark and light. */
 export const SIGN_COLORS = ["#5b8def", "#d98a3a", "#a07ad6", "#2fa39a"];
 
 /* Shown in the audit trail next to each signer's IP. */
-export const SIGN_WHERE = "Cork, IE";
+export const SIGN_WHERE = "Dungarvan, IE";
 
 /* Closing clauses every seeded document shares. */
 export const SIGN_COMMON_CLAUSES = [
@@ -22,193 +24,167 @@ export const SIGN_COMMON_CLAUSES = [
 
 /* Documents render as real pages. `sides` label the two signature columns; `org`/`addr` set the letterhead. */
 export const SIGN_DOCS = {
-  "trade-terms": {
-    title: "Trade Terms Agreement 2027", ref: "KB-TT-2027-014",
-    intro: "This agreement is made between Kilbride Group Ltd of Little Island, Cork (“Kilbride Group”) and Casey Builders Ltd of Carrigaline, Cork (“the Customer”). It sets the terms the Customer trades on for 2027.",
-    sides: ["For Kilbride Group Ltd", "For Casey Builders Ltd"],
+  "haulage-terms": {
+    title: "Haulage Terms 2027", ref: "CQ-HT-2027-011",
+    intro: "This agreement is made between Cappoquin Logistics Ltd of Shandon Industrial Estate, Dungarvan (“Cappoquin Logistics”) and Knockmeal Foods Ltd of Dungarvan, Co. Waterford (“the Customer”). It sets the terms Cappoquin Logistics carries the Customer's goods on for 2027.",
+    sides: ["For Cappoquin Logistics Ltd", "For Knockmeal Foods Ltd"],
     clauses: [
-      ["Trade account", "Kilbride Group will hold a trade account for the Customer with a credit limit of €40,000. Orders that take the balance over the limit are held until payment clears or the limit is raised in writing."],
-      ["Discount tiers", "Tier two pricing applies from €40,000 of annual spend and tier three from €90,000. Spend is measured on paid invoices in the calendar year and reviewed each quarter."],
-      ["Payment", "Invoices are due thirty days from the end of the month of delivery. Kilbride Group may place the account on stop if any invoice is more than thirty days past due."],
-      ["Delivery", "Orders placed before 14:00 on a working day are delivered the next day anywhere in Cork city and county. Site deliveries need a named contact and safe access for a 7.5 tonne vehicle."],
-      ["Returns", "Unused stock in its original packaging can be returned within thirty days for credit, less a 10% handling charge. Special-order items cannot be returned."]
+      ["Services", "Palletised road haulage from Dungarvan to delivery points across Ireland, on Cappoquin Logistics' scheduled runs or on a dedicated vehicle by arrangement."],
+      ["Bookings", "Bookings are made by email to transport@, on the Eureka customer portal or by API. Each booking gives the pallet count, the weight of each pallet, the delivery address with Eircode and any delivery window. A booking without weights is not planned until they are given."],
+      ["Dockets", "The Customer's own docket travels with every load, in two copies. The consignee signs and prints their name on the return copy, which is the proof of delivery."],
+      ["Charges", "Charges follow the rate schedule the parties agree in writing. Loads outside that schedule, such as long lengths or crated machinery, are quoted before they are collected."],
+      ["Claims", "Shortage or visible damage is noted on the docket at delivery. Claims are made in writing within seven days of delivery, with the docket reference."]
     ]
   },
-  "lease": {
-    title: "Lease Renewal, Unit 4 Ballincollig Business Park", ref: "HP-L-0447", org: "HEGARTY PROPERTY", addr: "South Mall, Cork",
-    intro: "This renewal is made between Hegarty Property Ltd of South Mall, Cork (“the Landlord”) and Kilbride Group Ltd of Little Island, Cork (“the Tenant”). It renews the lease of 1 February 2022 on the terms below.",
-    sides: ["For Hegarty Property Ltd", "For Kilbride Group Ltd"],
+  "storage": {
+    title: "Document Storage Agreement", ref: "CQ-DS-2027-004",
+    intro: "This agreement is made between Cappoquin Logistics Ltd of Shandon Industrial Estate, Dungarvan (“Cappoquin Logistics”) and Copper Coast Housing Association of Tramore, Co. Waterford (“the Customer”) for the storage of the Customer's archive boxes.",
+    sides: ["For Cappoquin Logistics Ltd", "For Copper Coast Housing Association"],
     clauses: [
-      ["Premises", "Unit 4, Ballincollig Business Park: a 1,850 sq m warehouse with trade counter, yard and twelve parking spaces, as outlined in red on the attached plan."],
-      ["Term", "Five years from 1 February 2027. The Tenant may end the lease at the end of year three by giving six months' written notice."],
-      ["Rent", "€148,000 a year plus VAT, paid quarterly in advance. Rent is reviewed to open market rent at the start of year four."],
-      ["Service charge", "The estate service charge is capped at €9,600 a year for the first three years and then follows actual cost."],
-      ["Repairs", "The Tenant keeps the interior in good repair. The Landlord stays responsible for the roof, the structure and the yard surface."]
+      ["Boxes", "Cappoquin Logistics collects, seals and barcodes each box and records it in Total Recall with its contents description and retention date."],
+      ["Retrievals", "Retrievals are requested through the Total Recall portal or by email to records@. Standard requests go out on the next working day's local run. Urgent requests are handled the same day where possible."],
+      ["Authorised requesters", "Only the people the Customer names in writing may request or receive a box. The list is kept in Total Recall and changed only on the Customer's written instruction."],
+      ["Chain of custody", "Every movement of a box is scanned and logged with the time, the person and the place. The Customer can read the log for any box on request."],
+      ["Charges", "Storage and retrieval charges are as set out in the schedule the parties agree in writing."],
+      ["Destruction", "Secure destruction is not part of this agreement. Boxes are only ever returned to the Customer."]
     ]
   },
-  "supply": {
-    title: "Supply Agreement 2027", ref: "MPS-SA-2027-031", org: "MUNSTER PLUMBING SUPPLIES", addr: "Kinsale Road, Cork",
-    intro: "This agreement is made between Munster Plumbing Supplies Ltd of Kinsale Road, Cork (“the Supplier”) and Kilbride Group Ltd of Little Island, Cork (“the Customer”).",
-    sides: ["For Munster Plumbing Supplies Ltd", "For Kilbride Group Ltd"],
+  "warehouse-sla": {
+    title: "Warehouse Service Level Agreement", ref: "CQ-WH-2026-019",
+    intro: "This agreement is made between Cappoquin Logistics Ltd of Shandon Industrial Estate, Dungarvan (“Cappoquin Logistics”) and Ardfinnan Dairy Co-op of Ardfinnan, Co. Tipperary (“the Customer”) for chilled and ambient storage at the Dungarvan warehouse.",
+    sides: ["For Cappoquin Logistics Ltd", "For Ardfinnan Dairy Co-op"],
     clauses: [
-      ["Products", "Boilers, cylinders, pipe and fittings listed in Schedule 1, delivered to the Customer's sites at Little Island, Ballincollig and Mallow."],
-      ["Pricing", "Schedule 1 prices are fixed for twelve months from 1 January 2027. Copper lines move monthly with the LME copper price."],
-      ["Volume rebate", "A 2.5% rebate applies to annual purchases above €600,000, paid as a credit note in February of the following year."],
-      ["Lead times", "Stock lines arrive within 48 hours of order. Non-stock lines arrive within ten working days unless the Supplier confirms otherwise in writing."],
-      ["Faulty goods", "Products meet the relevant IS EN standards. Faulty goods are replaced or credited within fourteen days of notice."]
+      ["Goods in", "Inbound loads booked a working day ahead are received, counted against the advance notice and put away the same day. Any difference is reported to the Customer before the end of that day."],
+      ["Stock records", "Navitas is the record of the Customer's stock. Pulse and the warehouse team read it; nobody changes a count without a scan on the floor."],
+      ["Chilled storage", "Chilled bays are held between 2 and 5 °C and probed every ten minutes. A reading outside that range is reported to the Customer's named contact the same working day, with the readings."],
+      ["Temperature records", "The Customer may ask for the temperature record of any bay that held its pallets, for any period, and receives it within two working days."],
+      ["Picking", "Orders received before 12:00 are picked for the next day's run, first expiry first out."]
     ]
   },
-  "credit": {
-    title: "Trade Credit Application", ref: "KB-CA-2026-118",
-    intro: "This application is made by Fitzgerald Heating Ltd, company number 584213, of Mallow Road, Cork (“the Applicant”) to Kilbride Group Ltd for a trade account.",
-    sides: ["Approved for Kilbride Group Ltd", "For the Applicant"],
+  "retrieval": {
+    title: "Retrieval Authorisation, BX-10482", ref: "RQ-2291",
+    intro: "This authorises the release of one archive box held for Keane Dalton Solicitors LLP of Waterford (“the Customer”) by Cappoquin Logistics Ltd, at the request of the Customer's authorised requester.",
+    sides: ["Authorised for Cappoquin Logistics Ltd", "Received for Keane Dalton Solicitors"],
     clauses: [
-      ["Credit requested", "A limit of €15,000 on thirty-day terms, for plumbing and heating supplies collected from the trade counter or delivered to site."],
-      ["References", "Bank: AIB, Patrick Street, Cork. Trade: Munster Plumbing Supplies and Cork Electrical Wholesale, both trading with the Applicant since 2019."],
-      ["Retention of title", "Goods remain the property of Kilbride Group until they are paid for in full, even where they have been fitted."],
-      ["Late payment", "Overdue balances carry interest under the European Communities (Late Payment in Commercial Transactions) Regulations 2012."],
-      ["Credit checks", "The Applicant agrees to Kilbride Group running credit checks and sharing payment history with credit reference agencies."]
+      ["Box", "BX-10482, barcode CL00073374: commercial matter files 2016, ref range KD-16-0400 to KD-16-0460. Held at Store 2, Aisle K, Bay 14, Level 3."],
+      ["Requested by", "Sinéad Walsh, office manager, through the Total Recall portal. She is on the Customer's list of authorised requesters."],
+      ["Release", "The box is released only to Sinéad Walsh or a person she names in writing, and the driver checks the receiver's name before handing it over."],
+      ["Custody", "The release and the return are scanned and logged in Total Recall against the box."],
+      ["Return", "On return the seal is checked and the box goes back to its location, or the difference is reported to the Customer."]
     ]
   },
-  "variation": {
-    title: "Contract Variation, Senior Installer", ref: "KB-HR-2026-022",
-    intro: "This letter varies the contract of employment between Kilbride Group Ltd (“the Company”) and Séamus Byrne (“the Employee”) dated 4 April 2016. All other terms stay the same.",
-    sides: ["For Kilbride Group Ltd", "Employee"],
+  "rate-card": {
+    title: "Rate Card Agreement 2026 to 2027", ref: "CQ-RC-2026-002",
+    intro: "This agreement is made between Cappoquin Logistics Ltd (“Cappoquin Logistics”) and Corrán Retail Group of Ballycoolin, Dublin 15 (“the Customer”) for deliveries to the Customer's stores and distribution centre.",
+    sides: ["For Cappoquin Logistics Ltd", "For Corrán Retail Group"],
     clauses: [
-      ["Role", "Senior installer, based at the Ballincollig depot, effective 1 December 2026."],
-      ["Pay", "Annual salary rises to €58,500, paid monthly. On-call weeks are paid at €180 each, on a rota of one week in four."],
-      ["Hours", "Thirty-nine hours a week across five days. Call-outs during an on-call week count toward overtime at time and a half."],
-      ["Vehicle", "A company van and fuel card for business use. Private use is limited to travel between home and the depot."],
-      ["Training", "The Company pays for RGII renewal and heat pump certification. Fees are repayable on a sliding scale if the Employee leaves within twelve months."]
+      ["Rates", "Per-pallet rates by delivery zone are set out in Schedule A and hold until 31 March 2027."],
+      ["Orders", "The Customer sends orders by API into Eureka. The Customer's store docket follows by email and travels with the load."],
+      ["Outside the card", "Extra runs, timed deliveries and anything not in Schedule A are quoted by Cappoquin Logistics before they are booked."],
+      ["Review", "The parties meet before the end of the term to agree any change to Schedule A."]
+    ]
+  },
+  "relief-driver": {
+    title: "Relief Driver Agreement", ref: "CQ-HR-2026-031",
+    intro: "This agreement is made between Cappoquin Logistics Ltd (“the Company”) and Tadhg Morrissey of Abbeyside, Dungarvan (“the Driver”) for relief driving on the Company's runs.",
+    sides: ["For Cappoquin Logistics Ltd", "Driver"],
+    clauses: [
+      ["Runs", "The Driver covers runs the transport manager offers from the relief list. The Driver may accept or decline each offer."],
+      ["Licence", "The Driver holds a full category C licence, a current Driver CPC card and a digital tachograph card, and shows them before the first run."],
+      ["Dockets", "The Driver carries the run pack, has each consignee sign and print their name on the return copy, and hands the signed copies in at the end of the run."],
+      ["Pay", "Pay for each run is agreed in writing with the transport manager before the run."]
+    ]
+  },
+  "intake": {
+    title: "Box Intake Receipt", ref: "RQ-2289",
+    intro: "Cappoquin Logistics Ltd confirms it has received the archive boxes below from Déise Engineering Ltd of Dungarvan (“the Customer”) for storage under the Customer's document storage agreement.",
+    sides: ["Received for Cappoquin Logistics Ltd", "Handed over for Déise Engineering Ltd"],
+    clauses: [
+      ["Boxes", "36 standard archive boxes, finance records, collected sealed from the Customer's office."],
+      ["Barcodes", "Each box was barcoded on arrival and recorded in Total Recall with its contents description."],
+      ["Condition", "All 36 boxes arrived sealed and undamaged."]
     ]
   },
   "site-access": {
-    title: "Site Access Agreement, Riverside Quarter", ref: "RD-SA-0912", org: "RIVERSIDE DEVELOPMENTS", addr: "Lapps Quay, Cork",
-    intro: "This agreement is made between Riverside Developments Ltd (“the Developer”) and Kilbride Group Ltd (“the Supplier”) for deliveries to the Riverside Quarter site on Monahan Road, Cork.",
-    sides: ["For Riverside Developments Ltd", "For Kilbride Group Ltd"],
+    title: "Delivery Site Access", ref: "KW-SA-0218", org: "KERRIGAN WHOLESALE", addr: "Naas, Co. Kildare",
+    intro: "This agreement is made between Kerrigan Wholesale Ltd of Naas (“the Site”) and Cappoquin Logistics Ltd (“the Carrier”) for deliveries to the Site's goods-in yard.",
+    sides: ["For Kerrigan Wholesale Ltd", "For Cappoquin Logistics Ltd"],
     clauses: [
-      ["Access", "Deliveries run Monday to Friday, 07:30 to 16:00, through Gate B. Vehicles over 7.5 tonnes need 24 hours' notice to the site office."],
-      ["Safety", "Drivers hold a current Safe Pass, wear site PPE and complete the site induction before their first delivery."],
-      ["Storage", "Materials may be stored in compound C2. They stay at the Supplier's risk until handed over to the Developer's foreman."],
-      ["Insurance", "The Supplier holds public liability cover of at least €6.5 million and provides a certificate on request."]
-    ]
-  },
-  "payment-plan": {
-    title: "Payment Plan Agreement", ref: "KB-PP-2026-007",
-    intro: "This agreement is made between Kilbride Group Ltd (“Kilbride Group”) and Dunne & Sons Ltd of Bishopstown, Cork (“the Customer”) to clear the overdue balance on the Customer's trade account.",
-    sides: ["For Kilbride Group Ltd", "For Dunne & Sons Ltd"],
-    clauses: [
-      ["Balance", "€28,410 is overdue across nine invoices, the oldest being INV-10233. The Customer accepts the balance as correct."],
-      ["Instalments", "Six monthly payments of €4,735 by direct debit, starting 15 December 2026."],
-      ["Account status", "The account stays on stop until two instalments clear. It then reopens with a €10,000 limit, with orders above that paid on delivery."],
-      ["Default", "If an instalment is more than seven days late, the full remaining balance falls due at once."],
-      ["Guarantee", "The personal guarantee in section four of the 2011 credit application stays in force until the balance is cleared."]
-    ]
-  },
-  "van-hire": {
-    title: "Vehicle Hire Agreement", ref: "CVR-H-5530", org: "CORK VAN RENTALS", addr: "Tramore Road, Cork",
-    intro: "This agreement is made between Cork Van Rentals Ltd (“the Owner”) and Kilbride Group Ltd (“the Hirer”) for the hire of the vehicles listed below.",
-    sides: ["For Cork Van Rentals Ltd", "For Kilbride Group Ltd"],
-    clauses: [
-      ["Vehicles", "Four Ford Transit Custom vans on twelve month hire from 6 January 2027, replacing Vans 01 to 04."],
-      ["Charges", "€1,140 per van per month including servicing and tyres. Fuel, tolls and fines are paid by the Hirer."],
-      ["Mileage", "36,000 km per van per year. Extra mileage is charged at €0.12 per km at the end of the hire."],
-      ["Insurance", "Fully comprehensive cover for named drivers aged 25 and over who have held a full licence for two years."]
-    ]
-  },
-  "framework": {
-    title: "Framework Agreement 2026", ref: "KB-FW-2026-003",
-    intro: "This framework is made between Kilbride Group Ltd and Casey Builders Ltd of Carrigaline, Cork. It sets the discount tiers and payment terms for 2026.",
-    sides: ["For Kilbride Group Ltd", "For Casey Builders Ltd"],
-    clauses: [
-      ["Discount tiers", "Tier two applies from €40,000 of annual spend. Casey Builders passed this threshold in August 2026."],
-      ["Pricing", "Prices follow the June supplier agreement with Munster Plumbing Supplies. Changes there flow through without a separate negotiation."],
-      ["Termination", "Either party may end the framework on sixty days' notice. Nothing here prevents the account being placed on stop for non-payment."]
-    ]
-  },
-  "quote": {
-    title: "Quote Acceptance, Q-2291", ref: "Q-2291",
-    intro: "Quote Q-2291 from Kilbride Group Ltd to Ó Riain Builders, Glanmire, for the heating package at Ashgrove, units 1 to 6. Signing below accepts the quote.",
-    sides: ["For Kilbride Group Ltd", "Accepted for the customer"],
-    clauses: [
-      ["Scope", "Six air-to-water heat pumps with cylinders, manifolds and underfloor pipework, delivered in two drops to suit the build programme."],
-      ["Price", "€61,880 plus VAT at 23%, held for thirty days from the date of the quote."],
-      ["Payment", "30% on acceptance. The balance is due thirty days after the final delivery."]
-    ]
-  },
-  "licence": {
-    title: "Licence Agreement, Mallow Yard", ref: "KB-LIC-2026-002",
-    intro: "This licence is made between Blackwater Estates Ltd (“the Licensor”) and Kilbride Group Ltd (“the Licensee”) for use of the yard at Annabella, Mallow.",
-    sides: ["For Blackwater Estates Ltd", "For Kilbride Group Ltd"],
-    clauses: [
-      ["Use", "Open storage of pipe, cylinders and building materials, and parking for up to six company vans."],
-      ["Fee", "€2,350 a month plus VAT, paid monthly in advance. The licence runs from month to month."],
-      ["Ending", "Either party may end the licence on one month's written notice. The yard is handed back clear of stock."]
+      ["Access", "Deliveries run Monday to Friday, 07:00 to 15:00, through the goods-in gate. Rigid vehicles only; artics by appointment."],
+      ["Booking in", "Each delivery is booked in with the goods-in office the day before, quoting the customer's docket reference."],
+      ["Signing", "The goods-in clerk signs and prints their name on the Carrier's return copy for every delivery."]
     ]
   },
   "nda": {
-    title: "Mutual Non-Disclosure Agreement", ref: "KB-NDA-2026-019",
-    intro: "This agreement is made between Kilbride Group Ltd and Lee Valley Mechanical Ltd ahead of talks about a joint tender for the Mercy Hospital plant room upgrade.",
-    sides: ["For Kilbride Group Ltd", "For Lee Valley Mechanical Ltd"],
+    title: "Mutual Non-Disclosure Agreement", ref: "CQ-NDA-2026-006",
+    intro: "This agreement is made between Cappoquin Logistics Ltd and Comeragh Cold Store Ltd ahead of talks about sharing chilled capacity over the Christmas peak.",
+    sides: ["For Cappoquin Logistics Ltd", "For Comeragh Cold Store Ltd"],
     clauses: [
-      ["Confidential information", "Pricing, supplier terms, drawings and anything marked confidential that either party shares during the talks."],
-      ["Use", "Confidential information is used only to prepare the joint tender, and shared only with staff who need it for that purpose."],
-      ["Duration", "These obligations last for two years from signing, whether or not the tender goes ahead."]
+      ["Confidential information", "Customer names, volumes, rates and anything marked confidential that either party shares during the talks."],
+      ["Use", "Confidential information is used only for the talks, and shared only with staff who need it for that purpose."],
+      ["Duration", "These obligations last for two years from signing, whether or not an agreement follows."]
     ]
   }
 };
 
 /* What "From Canvas" offers. `doc` points at SIGN_DOCS. */
 export const SIGN_CANVAS_PICKS = [
-  { name: "Casey Builders framework 2026.pdf", where: "Clients / Casey Builders", meta: "2 pages", doc: "framework" },
-  { name: "Quote template.pdf", where: "Templates", meta: "2 pages", doc: "quote" },
-  { name: "Mallow yard licence.pdf", where: "Company OS / Property", meta: "2 pages", doc: "licence" },
-  { name: "Lee Valley Mechanical NDA.pdf", where: "Clients / Lee Valley Mechanical", meta: "2 pages", doc: "nda" }
+  { name: "Haulage terms 2027 template.pdf", where: "Templates", meta: "2 pages", doc: "haulage-terms" },
+  { name: "Déise box intake receipt.pdf", where: "Document storage / Déise Engineering", meta: "1 page", doc: "intake" },
+  { name: "Kerrigan Wholesale site access.pdf", where: "Transport / Delivery sites", meta: "1 page", doc: "site-access" },
+  { name: "Comeragh Cold Store NDA.pdf", where: "Company / Warehouse", meta: "2 pages", doc: "nda" }
 ];
 
-/* Envelopes in the Sent list, newest work first. `party` is the signature column (0 left, 1 right). */
+/* Envelopes in the Sent list, newest work first. `party` is the signature column (0 left, 1 right).
+   The first one (`env-knockmeal`) signs itself a little after it is first opened, to show the flow. */
 export const SIGN_ENVELOPES = [
-  { id: "env-casey", title: "Casey Builders trade terms 2027", doc: "trade-terms", status: "waiting", sentAgo: 3 * D + 2 * H,
-    message: "Hi Dermot, here are the 2027 trade terms we went through on Tuesday. Sign where marked and they apply from 1 January. Martin",
+  { id: "env-knockmeal", title: "Knockmeal Foods haulage terms 2027", doc: "haulage-terms", status: "waiting", sentAgo: 3 * D + 2 * H,
+    message: "Hi Úna, the 2027 haulage terms we went through last week. Sign where marked and they apply from 1 January. Thomas",
     signers: [
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 0, me: true, state: "signed", signedAgo: 3 * D + 2 * H - 4 },
-      { name: "Dermot Casey", email: "dermot@caseybuilders.ie", party: 1, state: "viewed", viewedAgo: D + 3 * H }
+      { name: "Thomas Kiely", email: "thomas@cappoquinlogistics.example", party: 0, me: true, state: "signed", signedAgo: 3 * D + 2 * H - 4 },
+      { name: "Úna Breathnach", email: "orders@knockmealfoods.example", party: 1, state: "viewed", viewedAgo: D + 3 * H }
     ] },
-  { id: "env-lease", title: "Ballincollig depot lease renewal", doc: "lease", status: "waiting", sentAgo: D + 5 * H,
-    message: "Brian, the renewal as agreed between the solicitors. Sign first and I'll countersign. Martin",
+  { id: "env-bx10482", title: "BX-10482 retrieval authorisation", doc: "retrieval", status: "waiting", sentAgo: 70,
+    message: "Thomas, Sinéad Walsh has signed for BX-10482. It needs your authorisation before Niall pulls it. Orla",
     signers: [
-      { name: "Brian Hegarty", email: "brian@hegartyproperty.ie", party: 0, state: "signed", viewedAgo: D + 2 * H, signedAgo: 20 * H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "waiting" }
+      { name: "Sinéad Walsh", email: "records@keanedalton.example", party: 1, state: "signed", viewedAgo: 66, signedAgo: 62 },
+      { name: "Thomas Kiely", email: "thomas@cappoquinlogistics.example", party: 0, me: true, state: "waiting" }
     ] },
-  { id: "env-dunne", title: "Dunne & Sons payment plan", doc: "payment-plan", status: "draft", editedAgo: 7 * D + 2 * H, signers: [] },
-  { id: "env-vans", title: "Van fleet hire, Cork Van Rentals", doc: "van-hire", status: "draft", editedAgo: 2 * D + 4 * H,
-    message: "Declan, the hire agreement for the four Transits from January. Tom countersigns for us. Martin",
+  { id: "env-cch", title: "Copper Coast Housing storage agreement", doc: "storage", status: "draft", editedAgo: 2 * D + 4 * H,
+    message: "Majella, the storage agreement ahead of tomorrow's collection of 24 boxes. Orla countersigns for us. Thomas",
     signers: [
-      { name: "Declan Murphy", email: "declan@corkvanrentals.ie", party: 0, state: "waiting" },
-      { name: "Tom Walsh", email: "tom@kilbridegroup.ie", party: 1, state: "waiting" }
+      { name: "Majella Power", email: "records@cchousing.example", party: 1, state: "waiting" },
+      { name: "Orla Mulcahy", email: "orla@cappoquinlogistics.example", party: 0, state: "waiting" }
     ] },
-  { id: "env-seamus", title: "Séamus Byrne contract variation", doc: "variation", status: "signed", sentAgo: 9 * D,
-    message: "Séamus, your updated contract with the new rate and on-call terms. Martin",
+  { id: "env-nda", title: "Comeragh Cold Store NDA", doc: "nda", status: "draft", editedAgo: 6 * D + 2 * H, signers: [] },
+  { id: "env-deise", title: "Déise Engineering box intake receipt", doc: "intake", status: "signed", sentAgo: 5 * H,
+    message: "Alan, the receipt for the 36 boxes we took in this morning. Orla",
     signers: [
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 0, me: true, state: "signed", signedAgo: 9 * D - 10 },
-      { name: "Séamus Byrne", email: "seamus@kilbridegroup.ie", party: 1, state: "signed", viewedAgo: 8 * D + 6 * H, signedAgo: 8 * D }
+      { name: "Orla Mulcahy", email: "orla@cappoquinlogistics.example", party: 0, state: "signed", signedAgo: 5 * H - 6 },
+      { name: "Alan Cleary", email: "finance@deiseeng.example", party: 1, state: "signed", viewedAgo: 4 * H + 30, signedAgo: 4 * H }
     ] },
-  { id: "env-munster", title: "Munster Plumbing supply agreement 2027", doc: "supply", status: "signed", sentAgo: 16 * D,
-    message: "Cathal, the 2027 supply agreement with the copper clause as discussed. Martin",
+  { id: "env-driver", title: "Relief driver agreement, Tadhg Morrissey", doc: "relief-driver", status: "signed", sentAgo: 9 * D,
+    message: "Tadhg, the relief driver agreement we talked about. Dermot will offer runs from the relief list. Thomas",
     signers: [
-      { name: "Cathal Moore", email: "cathal@munsterplumbing.ie", party: 0, state: "signed", viewedAgo: 15 * D + 4 * H, signedAgo: 13 * D + 2 * H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "signed", signedAgo: 13 * D }
+      { name: "Thomas Kiely", email: "thomas@cappoquinlogistics.example", party: 0, me: true, state: "signed", signedAgo: 9 * D - 10 },
+      { name: "Tadhg Morrissey", email: "tadhg.morrissey@mail.example", party: 1, state: "signed", viewedAgo: 8 * D + 6 * H, signedAgo: 8 * D }
     ] },
-  { id: "env-fitz", title: "Fitzgerald Heating credit application", doc: "credit", status: "signed", sentAgo: 22 * D,
-    message: "Máire, the credit application for your new account. Aoife countersigns once the references are back. Martin",
+  { id: "env-ardfinnan", title: "Ardfinnan Dairy warehouse SLA", doc: "warehouse-sla", status: "signed", sentAgo: 21 * D,
+    message: "Michael, the warehouse SLA with the temperature records clause as discussed. Thomas",
     signers: [
-      { name: "Máire Fitzgerald", email: "maire@fitzheating.ie", party: 1, state: "signed", viewedAgo: 22 * D - 50, signedAgo: 21 * D + 3 * H },
-      { name: "Aoife Nolan", email: "aoife@kilbridegroup.ie", party: 0, state: "signed", signedAgo: 21 * D }
+      { name: "Michael Hogan", email: "distribution@ardfinnandairy.example", party: 1, state: "signed", viewedAgo: 20 * D + 4 * H, signedAgo: 19 * D + 2 * H },
+      { name: "Thomas Kiely", email: "thomas@cappoquinlogistics.example", party: 0, me: true, state: "signed", signedAgo: 19 * D }
     ] },
-  { id: "env-riverside", title: "Riverside Developments site access agreement", doc: "site-access", status: "signed", sentAgo: 30 * D,
-    message: "Gráinne, the site access agreement for deliveries to Riverside Quarter. Martin",
+  { id: "env-kerrigan", title: "Kerrigan Wholesale delivery site access", doc: "site-access", status: "signed", sentAgo: 30 * D,
+    message: "Fiachra, the site access note for our deliveries to Naas. Dermot signs for us. Thomas",
     signers: [
-      { name: "Gráinne Walsh", email: "grainne@riversidedev.ie", party: 0, state: "signed", viewedAgo: 30 * D - 40, signedAgo: 29 * D + H },
-      { name: "Martin Kilbride", email: "martin@kilbridegroup.ie", party: 1, me: true, state: "signed", signedAgo: 29 * D }
+      { name: "Fiachra Kerrigan", email: "goodsin@kerriganwholesale.example", party: 0, state: "signed", viewedAgo: 30 * D - 40, signedAgo: 29 * D + H },
+      { name: "Dermot Flynn", email: "dermot@cappoquinlogistics.example", party: 1, state: "signed", signedAgo: 29 * D }
+    ] },
+  { id: "env-corran", title: "Corrán Retail rate card agreement", doc: "rate-card", status: "signed", sentAgo: 62 * D,
+    message: "Rachel, the rate card agreement to March 2027. Schedule A is attached. Thomas",
+    signers: [
+      { name: "Thomas Kiely", email: "thomas@cappoquinlogistics.example", party: 0, me: true, state: "signed", signedAgo: 62 * D - 15 },
+      { name: "Rachel Doyle", email: "logistics@corranretail.example", party: 1, state: "signed", viewedAgo: 61 * D, signedAgo: 60 * D + 3 * H }
     ] }
 ];

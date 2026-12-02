@@ -27,7 +27,7 @@ export default function CanvasFile({ doc, path, now, onSign, onCopyLink, onToast
       a.download = doc.title;
       a.click();
     } else {
-      const footer = signed ? "Signed electronically with Pulse Signatures. Certificate of completion filed in Canvas." : "Exported from Pulse Canvas";
+      const footer = signed ? "Demo signatures in Pulse Signatures. Certificate of completion filed in Canvas." : "Exported from Pulse Canvas";
       downloadBlob(makePdf(clean, (path ? path + "  |  " : "") + (doc.pages || 1) + " pages", doc.body || [], footer), /\.pdf$/i.test(doc.title) ? doc.title : clean + ".pdf");
     }
     onToast("Downloading " + doc.title);
@@ -62,11 +62,11 @@ export default function CanvasFile({ doc, path, now, onSign, onCopyLink, onToast
             {signed && (
               <div className="cv-paper-sign">
                 <div>
-                  <span className="cv-script">Martin Kilbride</span>
-                  <small>Martin Kilbride, Kilbride Group</small>
+                  <span className="cv-script">Thomas Kiely</span>
+                  <small>Thomas Kiely, Cappoquin Logistics</small>
                 </div>
                 <div className="cv-paper-seal">
-                  <Ico d="shield" size={14} /> Signed with Pulse Signatures
+                  <Ico d="shield" size={14} /> Demo signature, Pulse Signatures
                 </div>
               </div>
             )}

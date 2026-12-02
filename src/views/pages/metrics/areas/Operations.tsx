@@ -9,12 +9,12 @@ import { PLACES, SITES } from "../../../../components/geo";
 
 const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const WORK = ["Boiler service", "Heat pump install", "Pre-install survey", "Radiator swap", "Commissioning", "Leak repair"];
-const CLIENTS = ["Casey Builders", "Dunne & Sons", "Fitzgerald Heating", "Riverside Developments", "Ó Riain, Glanmire", "Kelleher, Cobh", "Murphy, Douglas", "Walsh, Blarney"];
+const WORK = ["Pallet delivery", "Collection", "Multi-drop run", "Container tip", "Box retrieval", "Returns pickup"];
+const CLIENTS = ["Knockmeal Foods", "Corrán Retail", "Faythe Home & Garden", "Decies Packaging", "Lismore Paper", "Ardfinnan Dairy", "Copper Coast Beverages", "Helvick Marine"];
 // Where the yards and this week's sites really are: GEO in data.js, re-skinned per client.
-const HOME: [number, number] = [51.9, -8.47];
+const HOME: [number, number] = [52.0885, -7.6235];
 
-/* Operations: who is where this week, the yards and the vans on the road, and
+/* Operations: who is where this week, the depot and the vehicles on the road, and
    jobs by month. Unassigned work sits in its own lane with an Assign button. */
 export default function Operations({ a, color, grid, openDrawer }: AreaProps) {
   const noun = M.nounOf(a);
@@ -55,8 +55,8 @@ export default function Operations({ a, color, grid, openDrawer }: AreaProps) {
       });
     });
     const open: Job[] = [
-      { id: "u-1", lane: "Unassigned", day: Math.min(4, dow + 1), start: 9, dur: 2, title: "Site visit", client: "Ballincollig depot", loc: locOf("Ballincollig"), locColor: locColor(locOf("Ballincollig")) },
-      { id: "u-2", lane: "Unassigned", day: Math.min(4, dow + 2), start: 14, dur: 1.5, title: "Pre-install survey", client: "Ó Riain, Glanmire", loc: locOf("Head"), locColor: locColor(locOf("Head")) },
+      { id: "u-1", lane: "Unassigned", day: Math.min(4, dow + 1), start: 9, dur: 2, title: "Relief run", client: "Run without a driver", loc: locs[0], locColor: locColor(locs[0]) },
+      { id: "u-2", lane: "Unassigned", day: Math.min(4, dow + 2), start: 14, dur: 1.5, title: "Collection", client: "Copper Coast Housing", loc: locs[0], locColor: locColor(locs[0]) },
     ];
     return { baseJobs: jobs.concat(open), lanes0: crew.map((r) => r[0]) };
   }, [a]); // crew, locs and dow all derive from a and today
@@ -70,7 +70,7 @@ export default function Operations({ a, color, grid, openDrawer }: AreaProps) {
       const home = locOf(r[3]);
       return { key: name, name, role: `${home.replace(/ (depot|yard)$/i, "")} · ${Math.round(hours(name))}h booked`, color: locColor(home), load: hours(name) / 50 };
     })
-    .concat(jobs.some((j) => j.lane === "Unassigned") ? [{ key: "Unassigned", name: "Unassigned", role: "Needs a crew", color: "var(--surface-2)", load: 0, open: true }] : []);
+    .concat(jobs.some((j) => j.lane === "Unassigned") ? [{ key: "Unassigned", name: "Unassigned", role: "Needs a driver", color: "var(--surface-2)", load: 0, open: true }] : []);
 
   const assign = (id: string) => {
     const job = jobs.find((j) => j.id === id);
@@ -89,7 +89,7 @@ export default function Operations({ a, color, grid, openDrawer }: AreaProps) {
     <>
       <Card
         title="This week on the road"
-        meta={`${jobs.length - unassigned} jobs booked across ${lanes0.length} crews${unassigned ? `, ${unassigned} waiting for a crew` : ", every job has a crew"}`}
+        meta={`${jobs.length - unassigned} jobs booked across ${lanes0.length} drivers${unassigned ? `, ${unassigned} waiting for a driver` : ", every job has a driver"}`}
         style={{ "--i": 0 } as CSSProperties}
         actions={
           <>
@@ -123,18 +123,18 @@ export default function Operations({ a, color, grid, openDrawer }: AreaProps) {
 
       <div className="ma-row ma-row-b">
         <Card
-          title="Yards and vans"
-          meta="This week's sites by yard, vans on the road"
+          title="Depot and vehicles"
+          meta="This week's drops from the depot, vehicles on the road"
           style={{ "--i": 1 } as CSSProperties}
           actions={
             <Chip tone="ok" dot>
-              {sites.filter((s) => s.van).length} vans out
+              {sites.filter((s) => s.van).length} vehicles out
             </Chip>
           }
         >
           <DepotMap depots={depots} sites={sites} active={active} onActive={setActive} />
         </Card>
-        <Card title={a.chartTitle} meta="Stacked by yard" style={{ "--i": 2 } as CSSProperties}>
+        <Card title={a.chartTitle} meta="Stacked by depot" style={{ "--i": 2 } as CSSProperties}>
           {a.stacked && a.legend && <StackedCols cols={a.stacked} legend={a.legend} color={color} />}
         </Card>
         <Card

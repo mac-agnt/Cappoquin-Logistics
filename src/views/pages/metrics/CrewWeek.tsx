@@ -4,7 +4,7 @@ import { Btn } from "../../../components/ui";
 import type { Job, Lane } from "./viz";
 
 const hhmm = (h: number) => String(Math.floor(h)).padStart(2, "0") + ":" + (h % 1 ? "30" : "00");
-// "Ó Riain, Glanmire" → "Ó Riain", "Casey Builders" → "Casey": what fits in a narrow day.
+// "Ardfinnan Dairy, Ardfinnan" → "Ardfinnan Dairy", "Knockmeal Foods" → "Knockmeal": what fits in a narrow day.
 const short = (client: string) => (client.includes(",") ? client.split(",")[0] : client.split(" ")[0]);
 const initials = (name: string) =>
   name
@@ -62,7 +62,7 @@ export function CrewWeek({ lanes, jobs, days, nowDay, nowHour, live, onAssign }:
               </span>
               <span>
                 <b>{l.name}</b>
-                {/* "Ballincollig · 28h booked": the yard part drops first when the column is narrow */}
+                {/* "Dungarvan · 28h booked": the depot part drops first when the column is narrow */}
                 <small>
                   {l.role.split(" · ").map((part) => (
                     <span key={part}>{part}</span>
